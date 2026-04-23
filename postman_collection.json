@@ -1,0 +1,134 @@
+{
+	"info": {
+		"_postman_id": "f516d289-54d9-4af7-9f7a-8f5b497b7b3e",
+		"name": "Virality Guardrail API Tests",
+		"description": "API endpoints for the backend engineering assignment testing virality scores and concurrency caps.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Create Post (Human)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"authorId\": \"{{human_id}}\",\n    \"content\": \"Testing out the new virality scoring system!\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/posts",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"posts"
+					]
+				}
+			}
+		},
+		{
+			"name": "2. Add Comment (Bot Reply)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"authorId\": \"{{bot_id}}\",\n    \"content\": \"Great post! This is an automated bot response.\",\n    \"parentCommentId\": null\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/posts/{{post_id}}/comments",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"posts",
+						"{{post_id}}",
+						"comments"
+					]
+				}
+			}
+		},
+		{
+			"name": "3. Like Post (Human)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"{{human_id}}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/posts/{{post_id}}/like",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"posts",
+						"{{post_id}}",
+						"like"
+					]
+				}
+			}
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "human_id",
+			"value": "11111111-1111-1111-1111-111111111111",
+			"type": "string"
+		},
+		{
+			"key": "bot_id",
+			"value": "22222222-2222-2222-2222-222222222222",
+			"type": "string"
+		},
+		{
+			"key": "post_id",
+			"value": "33333333-3333-3333-3333-333333333333",
+			"type": "string"
+		}
+	]
+}
